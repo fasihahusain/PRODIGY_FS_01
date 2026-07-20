@@ -1,0 +1,68 @@
+<div class="container-fluid pt-4">
+  <!-- Top Bar: Title and Search Input -->
+  <div class="row mb-4 align-items-center">
+    <div class="col-md-6">
+      <h3 class="text-dark">Employee Directory</h3>
+    </div>
+    <div class="col-md-6">
+      <!-- Search Input Box -->
+      <div class="input-group shadow-sm">
+        <span class="input-group-text bg-white text-muted"><i class="bi bi-search"></i> Search</span>
+        <input 
+          type="text" 
+          class="form-control" 
+          placeholder="Search employee by name..." 
+          [(ngModel)]="searchQuery"
+          (input)="onSearch()"
+        >
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Grid View of Employee Cards -->
+  <div class="row">
+    @for (item of filteredEmployeeList; track item.employeeId) {
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm border-0 bg-light">
+          <div class="card-body position-relative pt-4">
+            
+            <!-- Employee Type Badge -->
+            <span class="badge position-absolute top-0 end-0 mt-3 me-3" 
+                  [ngClass]="item.employeeType === 'permanent' ? 'bg-success' : 'bg-secondary'">
+              {{ item.employeeType | uppercase }}
+            </span>
+
+            <!-- Employee Details -->
+            <h5 class="card-title text-primary mb-1">{{ item.fullName }}</h5>
+            <p class="text-muted small mb-3">
+              <strong>{{ item.designationName }}</strong> &bull; {{ item.departmentName }}
+            </p>
+            
+            <hr class="my-2 text-muted opacity-25">
+
+            <div class="small mb-1"><strong>Email:</strong> {{ item.email }}</div>
+            <div class="small mb-1"><strong>Phone:</strong> {{ item.phone }}</div>
+            <div class="small mb-1"><strong>Salary:</strong> ₹{{ item.salary }}</div>
+            <div class="small mb-3"><strong>Joined:</strong> {{ item.dateOfJoining | date:'dd-MMM-yyyy' }}</div>
+
+            <!-- Action Buttons Inside Card -->
+            <div class="d-flex justify-content-end gap-2 pt-2 border-top">
+              <button class="btn btn-sm btn-outline-success px-3" (click)="onEdit(item.employeeId)">
+                Edit
+              </button>
+              <button class="btn btn-sm btn-outline-danger px-3" (click)="onDelete(item.employeeId)">
+                Delete
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    } @empty {
+      <div class="col-12 text-center text-muted py-5">
+        <h5>No employee records found matching your query.</h5>
+        <button class="btn btn-primary mt-3" routerLink="/new-employee">Add New Employee</button>
+      </div>
+    }
+  </div>
+</div>
